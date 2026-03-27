@@ -71,6 +71,7 @@ typedef struct bbl_access_config_
     bool qinq; /* use ethertype 0x88a8 */
     bool tcp;
     bool tun;
+    char* tun_prefix;
 
     /* Static */
     uint32_t static_ip;

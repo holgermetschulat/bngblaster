@@ -1045,7 +1045,7 @@ json_parse_access_interface(json_t *access_interface, bbl_access_config_s *acces
         "interface", "network-interface", "a10nsp-interface",
         "i1-start", "i1-step", "i2-start",
         "i2-step", "type", "vlan-mode",
-        "tun", "monkey", "qinq", "outer-vlan",
+        "tun", "tun-prefix", "monkey", "qinq", "outer-vlan",
         "outer-vlan-min", "outer-vlan-max", "outer-vlan-step",
         "inner-vlan", "inner-vlan-min", "inner-vlan-max",
         "inner-vlan-step", "third-vlan", "ppp-mru",
@@ -1148,6 +1148,10 @@ json_parse_access_interface(json_t *access_interface, bbl_access_config_s *acces
     if(value) {
         access_config->tun = json_boolean_value(value);
     }
+
+    if(json_unpack(access_interface, "{s:s}", "tun-prefix", &s) == 0) {
+        access_config->tun_prefix=strdup(s);
+    }    
 
     JSON_OBJ_GET_BOOL(access_interface, value, "access", "monkey");
     if(value) {
